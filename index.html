@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>李老师｜教育设计与英语教学作品集</title>
+<meta name="description" content="教育产品与英语教学设计作品集，展示课程开发与教学案例；仅供作品交流与参考。"/>
+<meta name="format-detection" content="telephone=no,email=no,address=no" />
+<style>
+/* ===== Base (system/local CN fonts only) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+:root{
+  --vh:1vh; --maxw:1160px;
+  --c1:#0f172a; --c2:#334155; --muted:#f6f7fb;
+  --gold:#ffd700; --gold2:#fff4b0;
+  --fadeDur:.55s; --slideDur:.55s; --ease:cubic-bezier(.22,.61,.36,1)
+}
+body{
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,
+    "PingFang SC","Hiragino Sans","Microsoft YaHei","Noto Sans CJK SC",
+    "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol",sans-serif;
+  color:var(--c1); background:#000; overflow-x:hidden;
+  opacity:0; animation:pageFade .6s ease-out forwards;
+}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 5vw}
+
+/* ===== Global fixed background (same file as hero) ===== */
+.bg{
+  position:fixed; inset:0; z-index:-10; pointer-events:none;
+  background:#000 url('assets/ads/hero-bg-desktop.jpg') center/cover no-repeat;
+  transform:translateZ(0);
+}
+.bg::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0.10) 100%);
+}
+
+/* ===== Header / Nav ===== */
+header{
+  position:fixed; inset:0 0 auto 0; z-index:50;
+  background:rgba(255,255,255,.10); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(15,23,42,.06)
+}
+@supports not ((-webkit-backdrop-filter:blur(5px)) or (backdrop-filter:blur(5px))){
+  header{background:rgba(255,255,255,.92)}
+}
+.nav{display:flex;justify-content:center;align-items:center;gap:34px;padding:14px 0}
+.nav a{font-weight:800;letter-spacing:.2px;color:#1f2937;text-decoration:none;padding:8px 2px;position:relative}
+.nav a:hover{color:#ffae00}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:#ffae00;border-radius:3px}
+
+/* ===== Single-screen container ===== */
+.screen{
+  position:relative;
+  height:100dvh;
+  overflow:hidden; /* keep swaps inside */
+}
+
+/* ===== HERO: keep original layout/positions ===== */
+.stage{
+  position:relative; /* restored */
+  width:100%;
+  min-height:calc(var(--vh)*100);
+  display:flex; align-items:center; justify-content:flex-start;
+  padding:92px 5% 24px; /* clears fixed header */
+  transition:transform var(--slideDur) var(--ease),
+             opacity var(--fadeDur) var(--ease),
+             visibility 0s linear var(--slideDur);
+}
+.stage.hide{ transform:translateY(-6%); opacity:0; visibility:hidden }
+
+/* ===== VIEWS: stacked over the hero in the same slot ===== */
+.view{
+  position:absolute; inset:0;
+  padding:92px 0 24px; height:100%; overflow:hidden;
+  display:none; opacity:0; transform:translateY(8%);
+  transition:transform var(--slideDur) var(--ease), opacity var(--fadeDur) var(--ease);
+}
+.view.show{ display:block; opacity:1; transform:translateY(0) }
+
+/* Make a view's inner content scroll if taller than screen */
+.view .section{
+  height:100%;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ===== Hero copy + characters ===== */
+.hero-content{max-width:560px; position:relative; z-index:20; margin:0 5%}
+.hero-logo{width:clamp(120px,22vw,220px); height:auto; display:block; margin:0 0 10px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-weight:800;background:#fff;padding:8px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+h1{font-size:clamp(2rem,5.8vw,3.6rem);line-height:1.08;margin:12px 0}
+.lead{font-size:clamp(1rem,2vw,1.15rem);color:var(--c2);max-width:52ch;margin-bottom:16px}
+
+/* Buttons */
+.btn-hero{
+  position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  font-weight:900; border:0; border-radius:20px; padding:16px 28px; text-decoration:none; color:#3b2600;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold)); background-size:200% 200%;
+  box-shadow:0 0 12px rgba(255,215,0,.6),0 0 24px rgba(255,215,0,.45); transition:transform .25s ease-in-out, box-shadow .25s ease-in-out;
+  animation:goldShimmer 4s ease-in-out infinite;
+}
+@keyframes goldShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.btn-hero:hover{transform:scale(1.06); box-shadow:0 0 18px rgba(255,230,120,.9),0 0 40px rgba(255,230,120,.75),0 0 80px rgba(255,230,120,.55)}
+.btn-hero:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.btn-hero{animation:none}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:12px;border:1px solid #d0d7e1;
+  background:#eef2ff;color:#102a63;font-weight:700;text-decoration:none;transition:all .2s ease-in-out;
+}
+.btn:hover{background:#e0e7ff;border-color:#c7d2fe;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+
+/* Floating characters (fade on refresh) */
+.float{
+  position:absolute; z-index:5;
+  left:calc(var(--x,50) * 1%); top:calc(var(--y,50) * 1%);
+  transform:translate(-50%,-50%); width:var(--w,240px);
+  will-change:transform; user-select:none; pointer-events:none;
+}
+.float img{
+  width:100%; height:auto; display:block;
+  opacity:0; animation:charFade .8s ease-out forwards; animation-delay:var(--fade-delay,.08s);
+}
+@keyframes charFade{from{opacity:0}to{opacity:1}}
+.pin-br{ left:auto; top:auto; transform:none; right:var(--br-x, 2vw); bottom:var(--br-y, 0) }
+@keyframes floatY{0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-50%,-58%)}}
+@keyframes floatX{0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-44%,-50%)}}
+
+/* Desktop anchors (≥1280px) */
+.c-liam{ --br-x: min(3vw, 32px); --br-y: 0; width:clamp(240px, 24vw, 520px); z-index:6; --fade-delay:.05s }
+.c-mia{ --x:52; --y:30; --w:clamp(210px,18vw,360px); animation:floatY 7.2s ease-in-out infinite; --fade-delay:.15s }
+.c-nico-pip{ --x:60; --y:66; --w:clamp(150px,14vw,280px); animation:floatX 7s ease-in-out infinite; --fade-delay:.25s }
+.c-dino-mom{ --x:95; --y:28; --w:clamp(160px,14vw,300px); animation:floatY 7.4s ease-in-out infinite; --fade-delay:.35s }
+.c-cavemans{ --x:72; --y:38; --w:clamp(170px,15vw,320px); animation:floatY 6.6s ease-in-out infinite; --fade-delay:.45s }
+.c-alternates{ --x:86; --y:35; --w:clamp(170px,16vw,280px); z-index:4; animation:floatY 6.4s ease-in-out infinite; --fade-delay:.55s }
+.c-orange-sia{ --x:37; --y:44; --w:clamp(160px,20vw,340px); animation:floatX 6.4s ease-in-out infinite; --fade-delay:.65s }
+
+/* Tablet (768–1279px) */
+@media (max-width:1279px){
+  .c-liam{ --br-x: min(3.5vw, 28px); --br-y: 0; width:clamp(220px, 28vw, 420px) }
+  .c-mia{  --x:54; --y:28; --w:clamp(160px,20vw,300px) }
+  .c-nico-pip{ --x:58; --y:70; --w:clamp(130px,18vw,240px) }
+  .c-dino-mom{ --x:92; --y:24; --w:clamp(130px,16vw,220px) }
+  .c-cavemans{ --x:72; --y:40; --w:clamp(150px,18vw,260px) }
+  .c-alternates{ --x:86; --y:48; --w:clamp(150px,18vw,260px) }
+  .c-orange-sia{ --x:37; --y:24; --w:clamp(140px,20vw,340px) }
+}
+
+/* Mobile (≤767px) */
+@media (max-width:767px){
+  header .nav{gap:22px}
+  .hero-content{
+    max-width:640px;margin:0 auto;background:rgba(255,255,255,.10);
+    -webkit-backdrop-filter:blur(1px); backdrop-filter:blur(1px);
+    padding:20px 24px; border-radius:16px; box-shadow:0 8px 22px rgba(0,0,0,.08)
+  }
+  .hero-logo{display:block;height:auto;width:40%;margin:0 auto 15px}
+  .c-liam{ --br-x: 12px; --br-y: 0; width:clamp(160px, 36vw, 220px) }
+  .c-mia{  --x:22; --y:28; --w:clamp(120px,30vw,180px) }
+  .c-nico-pip{ --x:85; --y:72; --w:clamp(110px,28vw,170px) }
+  .c-dino-mom{ --x:84; --y:20; --w:clamp(100px,24vw,140px) }
+  .c-cavemans{ --x:74; --y:27; --w:clamp(120px,28vw,180px) }
+  .c-alternates{ --x:16; --y:76; --w:clamp(110px,28vw,170px) }
+  .c-orange-sia{ --x:37; --y:14; --w:clamp(100px,20vw,290px) }
+}
+
+/* ===== Section content ===== */
+.section{padding:24px 0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 5vw}
+.section h2{font-size:clamp(1.5rem,3.6vw,2.2rem); margin-bottom:10px}
+.section p.sub{color:var(--c2); margin-bottom:18px}
+.grid{display:grid; gap:18px; grid-template-columns:repeat(12,1fr)}
+.card{background:#fff; border:1px solid rgba(15,23,42,.06); border-radius:18px; padding:18px; box-shadow:0 8px 22px rgba(0,0,0,.06)}
+.about-li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.about-li b{color:#111827}
+
+/* Decorative PNG placeholders per section */
+.section-figure{grid-column:span 12; display:flex; align-items:center; justify-content:center}
+.section-figure img{width:min(520px,80vw); height:auto; display:block; filter:drop-shadow(0 10px 20px rgba(0,0,0,.10)); border-radius:16px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.form-grid{grid-template-columns:1fr 1fr}}
+.input,.textarea,.select{width:100%;padding:12px 14px;border:1px solid rgba(15,23,42,.12);border-radius:12px;background:#fff;color:#0f172a}
+.textarea{min-height:120px;resize:vertical;grid-column:1/-1}
+.helper{font-size:.86rem;color:#64748b;margin-top:6px}
+.honeypot{display:none !important}
+
+/* Footer */
+footer{padding:22px;text-align:center;color:#5a6a82;border-top:1px solid rgba(0,0,0,.06);background:#fafafa}
+
+/* iOS & dvh */
+@supports (-webkit-touch-callout: none) {
+  html, body { height: -webkit-fill-available; -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+  header { padding-top: env(safe-area-inset-top); }
+  .screen { height: 100svh; }
+  @media (prefers-reduced-motion: reduce) { .float img{animation:none} .btn-hero{animation:none} }
+}
+@supports (height: 100dvh) { .screen { height: 100dvh; } }
+
+/* Portfolio-specific styles */
+.teacher-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.qualifications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.qualification-tag {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: #0369a1;
+}
+
+.teaching-philosophy {
+  background: linear-gradient(135deg, #fef7cd, #fef3c7);
+  border-left: 4px solid #f59e0b;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.portfolio-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.portfolio-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-5px);
+}
+
+.portfolio-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.portfolio-content {
+  padding: 16px;
+}
+
+.portfolio-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.portfolio-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0369a1;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed background (hero image) -->
+<div class="bg" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a href="#home" class="active">首页</a>
+    <a href="#about">关于我</a>
+    <a href="#portfolio">教学作品</a>
+    <a href="#contact">联系我</a>
+  </nav>
+</header>
+
+<!-- ===== SCREEN: hero (original) + stacked views ===== -->
+<main class="screen">
+
+  <!-- ===== STAGE: hero + characters (original positions) ===== -->
+  <section id="stage" class="stage" role="banner" aria-label="李老师 教学作品集（作品交流）">
+    <!-- Characters -->
+    <div class="float pin-br c-liam"><img src="assets/ads/char-liam.png" alt="Liam 指向前方"></div>
+    <div class="float c-mia"><img src="assets/ads/char-mia.png" alt="Mia 飞行姿态"></div>
+    <div class="float c-nico-pip"><img src="assets/ads/char-nico-pip.png" alt="Nico 与 Pip 乘坐红色小飞机"></div>
+    <div class="float c-dino-mom"><img src="assets/ads/char-dino-mom.png" alt="友好的恐龙妈妈"></div>
+    <div class="float c-cavemans"><img src="assets/ads/char-cavemans.png" alt="穴居人滑翔翼"></div>
+    <div class="float c-alternates"><img src="assets/ads/char-alternates.png" alt="热气球中的孩子们"></div>
+    <div class="float c-orange-sia"><img src="assets/ads/char-orange-sia.png" alt="橘猫与暹罗猫乘坐黄色小飞机"></div>
+
+    <!-- Hero copy -->
+    <div class="hero-content">
+      <img class="teacher-avatar" src="assets/ads/teacher-avatar.png" alt="李老师头像">
+      <h1>李老师<br>教育设计与英语教学作品集</h1>
+      <p class="lead">展示课程开发与课堂设计案例，侧重故事驱动与沉浸式学习方法；本页仅用于作品交流与参考。</p>
+      <a href="#portfolio" class="btn-hero" aria-label="查看教学作品">查看我的教学作品</a>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: ABOUT ===== -->
+  <section id="view-about" class="view" aria-label="关于我">
+    <div class="section">
+      <div class="wrap">
+        <h2>关于我</h2>
+        <p class="sub">拥有8年英语教学与课程设计经验，专注于少儿英语启蒙与进阶教学</p>
+
+        <div class="grid about-grid">
+          <div class="card" style="grid-column:span 12">
+            <div class="qualifications">
+              <span class="qualification-tag">TESOL认证</span>
+              <span class="qualification-tag">英语专业八级</span>
+              <span class="qualification-tag">儿童心理学证书</span>
+              <span class="qualification-tag">8年教学经验</span>
+            </div>
+            
+            <div class="teaching-philosophy">
+              <h3 style="margin-top:0">教学理念</h3>
+              <p>我相信语言学习应该是一个自然、愉快的过程。通过故事驱动和沉浸式互动，孩子们能够在真实语境中掌握语言，而不仅仅是记忆单词和语法规则。</p>
+            </div>
+            
+            <div class="about-li"><b>教学专长：</b><span>少儿英语启蒙、自然拼读、故事教学法、互动式课堂设计</span></div>
+            <div class="about-li"><b>教学风格：</b><span>亲和力强，善于创造轻松愉快的学习氛围，注重个性化教学</span></div>
+            <div class="about-li"><b>教学成果：</b><span>帮助超过200名学生建立英语学习兴趣，80%的学生在6个月内口语能力显著提升</span></div>
+            <div class="about-li"><b>教学理念：</b><span>以学生为中心，关注每个孩子的学习节奏和兴趣点，让英语学习变得自然而有意义</span></div>
+          </div>
+
+          <!-- Decorative PNG -->
+          <div class="section-figure">
+            <img src="assets/ads/section-about.png" alt="教学场景插画">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: PORTFOLIO ===== -->
+  <section id="view-portfolio" class="view" aria-label="教学作品">
+    <div class="section">
+      <div class="wrap">
+        <h2>教学作品</h2>
+        <p class="sub">精选教学案例与课程设计展示</p>
+
+        <div class="grid testi-grid">
+          <div class="card" style="grid-column:span 12">
+            <div class="portfolio-gallery">
+              <div class="portfolio-item">
+                <img class="portfolio-img" src="assets/ads/portfolio-1.png" alt="故事教学课程设计">
+                <div class="portfolio-content">
+                  <div class="portfolio-title">故事驱动课程设计</div>
+                  <div class="portfolio-desc">基于经典童话改编的英语教学课程，通过角色扮演和情景对话提升学生口语表达能力。</div>
+                </div>
+              </div>
+              
+              <div class="portfolio-item">
+                <img class="portfolio-img" src="assets/ads/portfolio-2.png" alt="互动游戏教学材料">
+                <div class="portfolio-content">
+                  <div class="portfolio-title">互动游戏教学材料</div>
+                  <div class="portfolio-desc">设计了一系列英语学习游戏卡片和棋盘游戏，让学生在玩乐中掌握词汇和句型。</div>
+                </div>
+              </div>
+              
+              <div class="portfolio-item">
+                <img class="portfolio-img" src="assets/ads/portfolio-3.png" alt="自然拼读课程体系">
+                <div class="portfolio-content">
+                  <div class="portfolio-title">自然拼读课程体系</div>
+                  <div class="portfolio-desc">完整的自然拼读教学体系，帮助学生建立音素意识，提高阅读和拼写能力。</div>
+                </div>
+              </div>
+              
+              <div class="portfolio-item">
+                <img class="portfolio-img" src="assets/ads/portfolio-4.png" alt="主题式教学单元">
+                <div class="portfolio-content">
+                  <div class="portfolio-title">主题式教学单元</div>
+                  <div class="portfolio-desc">围绕“动物世界”、“我的家庭”等主题设计的综合教学单元，整合听说读写技能训练。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative PNG -->
+          <div class="section-figure">
+            <img src="assets/ads/section-portfolio.png" alt="教学作品集插画">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: CONTACT ===== -->
+  <section id="view-contact" class="view" aria-label="联系我">
+    <div class="section">
+      <div class="wrap">
+        <h2>联系我</h2>
+        <p class="sub">欢迎教育同行、家长朋友就教学内容与课程设计进行作品交流</p>
+
+        <div class="grid contact-grid" style="align-items:start">
+          <div class="card" style="grid-column:span 12">
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon">微</div>
+                <div>
+                  <b>微信</b>
+                  <p class="helper">ESLTeacherLi</p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">邮</div>
+                <div>
+                  <b>邮箱</b>
+                  <p class="helper">esl.teacher.li@example.com</p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">地</div>
+                <div>
+                  <b>交流方式</b>
+                  <p class="helper">线上交流 / 上海地区可面谈</p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">专</div>
+                <div>
+                  <b>专业领域</b>
+                  <p class="helper">少儿英语启蒙、故事教学法、课程设计</p>
+                </div>
+              </div>
+            </div>
+            
+            <div style="margin-top:24px">
+              <h3>作品交流</h3>
+              <p class="helper" style="margin-bottom:16px">本页面仅展示个人教育设计与教学案例，不针对中国大陆地区开展课程销售或招生活动。如需就内容创作或学术交流联系，请通过微信添加。</p>
+              
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <div style="flex:1;min-width:200px">
+                  <img src="assets/ads/wechat-qr.png" alt="微信二维码" style="width:100%;max-width:200px;border-radius:8px;border:1px solid rgba(0,0,0,.08)">
+                </div>
+                <div style="flex:2;min-width:200px">
+                  <p style="margin-bottom:12px">扫描二维码添加微信，请备注“作品交流”。</p>
+                  <p style="font-size:0.9rem;color:#64748b">通常会在24小时内回复。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative PNG -->
+          <div class="section-figure">
+            <img src="assets/ads/section-contact.png" alt="联系我插画">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© <?=date('Y')?> 李老师 教育设计与教学作品集 • 版权所有</div>
+</footer>
+
+<script>
+/* Avoid browser restoring old scroll positions on load/back */
+try{ if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; } }catch(e){}
+
+/* Viewport unit fix */
+function setVh(){ document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px'); }
+setVh(); addEventListener('resize', setVh, {passive:true});
+
+/* Gentle parallax (desktop) */
+const floats = Array.from(document.querySelectorAll('.float:not(.pin-br)'));
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function parallax(){
+  const y = window.scrollY || 0;
+  floats.forEach((el,i)=>{ const depth=(i%5+1)*0.02; el.style.transform=`translate(-50%, calc(-50% + ${y*depth}px))`; });
+}
+if (!prefersReduced && window.innerWidth > 1024) addEventListener('scroll', parallax, {passive:true});
+
+/* SPA navigation: swap views over hero without moving the page */
+const navLinks = document.querySelectorAll('.nav a');
+const stage = document.getElementById('stage');
+const views = {
+  home: null,
+  about: document.getElementById('view-about'),
+  portfolio: document.getElementById('view-portfolio'),
+  contact: document.getElementById('view-contact')
+};
+
+function setActive(hash){
+  navLinks.forEach(a=>a.classList.remove('active'));
+  const a = document.querySelector(`.nav a[href="#${hash}"]`) || document.querySelector('.nav a[href="#home"]');
+  if(a) a.classList.add('active');
+}
+
+function focusFirstHeading(v){
+  if(!v) return;
+  const h = v.querySelector('h2, h1, [tabindex]');
+  if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+
+function hardResetScroll(){
+  // Reset outer document scroll
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo(0,0);
+  // Reset inner scroll for any view sections
+  Object.values(views).forEach(v=>{
+    if(v){ const s=v.querySelector('.section'); if(s) s.scrollTop = 0; }
+  });
+}
+
+function showView(hash){
+  // Hide all views
+  Object.values(views).forEach(v=>{
+    if(v){ v.classList.remove('show'); v.style.display='none'; }
+  });
+
+  if(hash === 'home' || !hash){
+    stage.classList.remove('hide');   // hero visible (original layout)
+  }else{
+    stage.classList.add('hide');      // hero fades out
+    const v = views[hash];
+    if(v){
+      v.style.display='block';
+      requestAnimationFrame(()=>{
+        v.classList.add('show');
+        focusFirstHeading(v);
+      });
+    }
+  }
+  setActive(hash || 'home');
+  hardResetScroll();
+}
+
+navLinks.forEach(a=>{
+  a.addEventListener('click', e=>{
+    const href=a.getAttribute('href');
+    if(href && href.startsWith('#')){
+      e.preventDefault();
+      const hash = href.slice(1);
+      if(location.hash !== '#'+hash){ location.hash = hash; } else { showView(hash); }
+    }
+  });
+});
+addEventListener('hashchange', ()=> showView(location.hash.replace('#','')), {passive:true});
+
+/* Initial route: ensure top and show immediately */
+showView(location.hash.replace('#',''));
+hardResetScroll();
+</script>
+</body>
+</html>
